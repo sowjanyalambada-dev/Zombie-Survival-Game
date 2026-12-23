@@ -1,0 +1,226 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #10151f;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
+    padding: 25px 15px;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 25px;
+}
+
+header h1 {
+    color: #ff4141;
+    font-size: 30px;
+    letter-spacing: 2px;
+}
+
+header p {
+    color: #aab3c2;
+    margin-top: 7px;
+}
+
+.status {
+    background: #263a32;
+    color: #62ee9c;
+    padding: 10px 17px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.hud {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.stat {
+    background: #1c2635;
+    border: 1px solid #344356;
+    border-radius: 10px;
+    padding: 13px;
+}
+
+.stat span {
+    display: block;
+    color: #9baabd;
+    font-size: 12px;
+    margin-bottom: 7px;
+}
+
+.stat strong {
+    font-size: 22px;
+    color: #ffffff;
+}
+
+.health-track {
+    height: 8px;
+    background: #56333a;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 10px;
+}
+
+#healthBar {
+    height: 100%;
+    width: 100%;
+    background: #26db75;
+    transition: width 0.2s;
+}
+
+.game-area {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    background: #151e29;
+    border: 2px solid #43576b;
+    border-radius: 12px;
+    box-shadow: 0 0 30px rgba(0, 0, 0, 0.5);
+}
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    cursor: crosshair;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(5, 10, 17, 0.85);
+    text-align: center;
+    padding: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+.overlay-content h2 {
+    color: #ff4848;
+    font-size: clamp(25px, 5vw, 42px);
+    margin-bottom: 15px;
+}
+
+.overlay-content p {
+    color: #c8d1de;
+    margin-bottom: 25px;
+}
+
+.overlay-content h3 {
+    color: #ffdb66;
+    margin-bottom: 20px;
+}
+
+.overlay-content button,
+.controls button {
+    border: none;
+    border-radius: 7px;
+    padding: 13px 26px;
+    background: #ed4141;
+    color: white;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.overlay-content button:hover,
+.controls button:hover {
+    background: #ff6565;
+    transform: translateY(-2px);
+}
+
+.controls {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin: 18px 0;
+}
+
+.controls button {
+    background: #2864a5;
+}
+
+.controls button:hover {
+    background: #3789d6;
+}
+
+.instructions {
+    background: #1c2635;
+    border: 1px solid #344356;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 15px;
+    line-height: 1.9;
+}
+
+.instructions h3 {
+    color: #ffcc66;
+    margin-bottom: 8px;
+}
+
+.instructions p {
+    color: #c5cedb;
+    font-size: 14px;
+}
+
+.instructions strong {
+    color: #65caff;
+}
+
+footer {
+    text-align: center;
+    color: #78869a;
+    font-size: 12px;
+    padding: 22px 5px;
+}
+
+@media (max-width: 650px) {
+    body {
+        padding: 15px 8px;
+    }
+
+    header {
+        gap: 10px;
+    }
+
+    header h1 {
+        font-size: 19px;
+    }
+
+    .status {
+        font-size: 9px;
+        padding: 8px;
+    }
+
+    .hud {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .stat strong {
+        font-size: 18px;
+    }
+}

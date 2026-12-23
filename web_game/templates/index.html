@@ -1,0 +1,108 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zombie Survival Game</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body
+    data-player-image="{{ url_for('static', filename='images/player.png') }}"
+    data-zombie-image="{{ url_for('static', filename='images/zombie.png') }}">
+
+    <div class="container">
+
+        <header>
+            <div>
+                <h1>🧟 ZOMBIE SURVIVAL</h1>
+                <p>Survive the zombie attack!</p>
+            </div>
+            <div class="status">SURVIVAL MODE</div>
+        </header>
+
+        <section class="hud">
+
+            <div class="stat">
+                <span>SCORE</span>
+                <strong id="score">0</strong>
+            </div>
+
+            <div class="stat">
+                <span>LEVEL</span>
+                <strong id="level">1</strong>
+            </div>
+
+            <div class="stat">
+                <span>SURVIVED</span>
+                <strong id="time">0s</strong>
+            </div>
+
+            <div class="stat health-stat">
+                <span>HEALTH</span>
+                <strong id="healthText">100 / 100</strong>
+                <div class="health-track">
+                    <div id="healthBar"></div>
+                </div>
+            </div>
+
+        </section>
+
+        <main class="game-area">
+
+            <canvas id="gameCanvas" width="1000" height="650"></canvas>
+
+            <div id="startOverlay" class="overlay">
+                <div class="overlay-content">
+                    <h2>READY TO SURVIVE?</h2>
+                    <p>Get ready to fight the zombie invasion.</p>
+                    <button id="startButton">START GAME</button>
+                </div>
+            </div>
+
+            <div id="pauseOverlay" class="overlay hidden">
+                <div class="overlay-content">
+                    <h2>GAME PAUSED</h2>
+                    <p>Take a breath. The zombies are waiting!</p>
+                    <button id="resumeButton">RESUME</button>
+                </div>
+            </div>
+
+            <div id="gameOverOverlay" class="overlay hidden">
+                <div class="overlay-content">
+                    <h2 class="game-over-title">GAME OVER</h2>
+                    <p>Your survival journey has ended.</p>
+                    <h3>FINAL SCORE: <span id="finalScore">0</span></h3>
+                    <button id="restartButton">PLAY AGAIN</button>
+                </div>
+            </div>
+
+        </main>
+
+        <div class="controls">
+
+            <button id="pauseButton">PAUSE</button>
+            <button id="resetButton">RESTART</button>
+
+        </div>
+
+        <section class="instructions">
+            <h3>HOW TO PLAY</h3>
+            <p><strong>W A S D</strong> or Arrow Keys – Move player</p>
+            <p><strong>Mouse Click</strong> – Shoot zombies</p>
+            <p><strong>P</strong> – Pause or resume</p>
+            <p><strong>ESC</strong> – Quit the browser game</p>
+        </section>
+
+        <footer>
+            <p>Zombie Survival Game | Python + Flask + HTML + CSS + JavaScript</p>
+        </footer>
+
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+
+</body>
+</html>
