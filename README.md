@@ -1,8 +1,8 @@
-# 🧟 Zombie Survival Game
+# Zombie Survival Game
 
 A fun and interactive Zombie Survival Game built using Python, Flask, HTML, CSS and JavaScript.
 
-## 🎮 Features
+## Features
 
 - Interactive browser-based gameplay.
 - Custom player and zombie characters.
@@ -14,7 +14,7 @@ A fun and interactive Zombie Survival Game built using Python, Flask, HTML, CSS 
 - Pause and restart options.
 - Game Over screen.
 
-## 🛠️ Technologies Used
+## Technologies Used
 
 - Python
 - Flask
@@ -23,7 +23,7 @@ A fun and interactive Zombie Survival Game built using Python, Flask, HTML, CSS 
 - JavaScript
 - Web Audio API
 
-## 🎯 Game Controls
+## Game Controls
 
 | Control | Action |
 |---|---|
@@ -34,7 +34,7 @@ A fun and interactive Zombie Survival Game built using Python, Flask, HTML, CSS 
 | ESC | Pause |
 | R | Restart after Game Over |
 
-## 🚀 How to Run
+##  How to Run
 
 1. Clone or download this repository.
 2. Open the project folder in VS Code.
@@ -63,7 +63,7 @@ python app.py
 http://127.0.0.1:5000
 ```
 
-## 👩‍💻 Developer
+##  Developer
 
 Developed as a Python and Web Development project.
 
