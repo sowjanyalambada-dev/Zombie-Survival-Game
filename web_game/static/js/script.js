@@ -1,4 +1,3 @@
-
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
 
@@ -24,6 +23,9 @@ playerImage.src = document.body.dataset.playerImage;
 
 const zombieImage = new Image();
 zombieImage.src = document.body.dataset.zombieImage;
+
+const backgroundImage = new Image();
+backgroundImage.src = document.body.dataset.backgroundImage;
 
 // ---------------- GAME VARIABLES ----------------
 
@@ -584,24 +586,45 @@ function update(dt) {
 // ==================================================
 
 function drawBackground() {
-    ctx.fillStyle = "#121d29";
-    ctx.fillRect(0, 0, WIDTH, HEIGHT);
+    if (backgroundImage.complete && backgroundImage.naturalWidth > 0) {
+        const scale = Math.max(
+            WIDTH / backgroundImage.naturalWidth,
+            HEIGHT / backgroundImage.naturalHeight
+        );
 
-    ctx.strokeStyle = "rgba(120, 150, 180, 0.12)";
-    ctx.lineWidth = 1;
+        const bgWidth = backgroundImage.naturalWidth * scale;
+        const bgHeight = backgroundImage.naturalHeight * scale;
 
-    for (let x = 0; x < WIDTH; x += 40) {
-        ctx.beginPath();
-        ctx.moveTo(x, 0);
-        ctx.lineTo(x, HEIGHT);
-        ctx.stroke();
-    }
+        const x = (WIDTH - bgWidth) / 2;
+        const y = (HEIGHT - bgHeight) / 2;
 
-    for (let y = 0; y < HEIGHT; y += 40) {
-        ctx.beginPath();
-        ctx.moveTo(0, y);
-        ctx.lineTo(WIDTH, y);
-        ctx.stroke();
+        ctx.drawImage(
+            backgroundImage,
+            x,
+            y,
+            bgWidth,
+            bgHeight
+        );
+    } else {
+        ctx.fillStyle = "#121d29";
+        ctx.fillRect(0, 0, WIDTH, HEIGHT);
+
+        ctx.strokeStyle = "rgba(120, 150, 180, 0.12)";
+        ctx.lineWidth = 1;
+
+        for (let x = 0; x < WIDTH; x += 40) {
+            ctx.beginPath();
+            ctx.moveTo(x, 0);
+            ctx.lineTo(x, HEIGHT);
+            ctx.stroke();
+        }
+
+        for (let y = 0; y < HEIGHT; y += 40) {
+            ctx.beginPath();
+            ctx.moveTo(0, y);
+            ctx.lineTo(WIDTH, y);
+            ctx.stroke();
+        }
     }
 }
 

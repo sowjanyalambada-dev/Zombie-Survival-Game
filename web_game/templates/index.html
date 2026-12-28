@@ -1,26 +1,28 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Zombie Survival Game</title>
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body
     data-player-image="{{ url_for('static', filename='images/player.png') }}"
-    data-zombie-image="{{ url_for('static', filename='images/zombie.png') }}">
+    data-zombie-image="{{ url_for('static', filename='images/zombie.png') }}"
+    data-background-image="{{ url_for('static', filename='images/zombie_background.png') }}">
 
     <div class="container">
 
         <header>
             <div>
-                <h1>🧟 ZOMBIE SURVIVAL</h1>
-                <p>Survive the zombie attack!</p>
+                <h1>Zombie Survival Game</h1>
+                <p>Survive the zombie apocalypse!</p>
             </div>
-            <div class="status">SURVIVAL MODE</div>
+
+            <div class="status">GAME READY</div>
         </header>
 
         <section class="hud">
@@ -36,13 +38,14 @@
             </div>
 
             <div class="stat">
-                <span>SURVIVED</span>
+                <span>TIME</span>
                 <strong id="time">0s</strong>
             </div>
 
-            <div class="stat health-stat">
+            <div class="stat">
                 <span>HEALTH</span>
                 <strong id="healthText">100 / 100</strong>
+
                 <div class="health-track">
                     <div id="healthBar"></div>
                 </div>
@@ -50,54 +53,94 @@
 
         </section>
 
-        <main class="game-area">
+        <div class="game-area">
 
             <canvas id="gameCanvas" width="1000" height="650"></canvas>
 
+            <!-- START SCREEN -->
             <div id="startOverlay" class="overlay">
                 <div class="overlay-content">
-                    <h2>READY TO SURVIVE?</h2>
-                    <p>Get ready to fight the zombie invasion.</p>
-                    <button id="startButton">START GAME</button>
+
+                    <h2>ZOMBIE SURVIVAL</h2>
+
+                    <p>Survive the zombie attack and get the highest score!</p>
+
+                    <h3>Are you ready to survive?</h3>
+
+                    <button id="startButton" type="button">
+                        START GAME
+                    </button>
+
                 </div>
             </div>
 
+            <!-- PAUSE SCREEN -->
             <div id="pauseOverlay" class="overlay hidden">
                 <div class="overlay-content">
+
                     <h2>GAME PAUSED</h2>
-                    <p>Take a breath. The zombies are waiting!</p>
-                    <button id="resumeButton">RESUME</button>
+
+                    <p>Your game is paused.</p>
+
+                    <button id="resumeButton" type="button">
+                        RESUME GAME
+                    </button>
+
                 </div>
             </div>
 
+            <!-- GAME OVER SCREEN -->
             <div id="gameOverOverlay" class="overlay hidden">
                 <div class="overlay-content">
-                    <h2 class="game-over-title">GAME OVER</h2>
-                    <p>Your survival journey has ended.</p>
-                    <h3>FINAL SCORE: <span id="finalScore">0</span></h3>
-                    <button id="restartButton">PLAY AGAIN</button>
+
+                    <h2>GAME OVER</h2>
+
+                    <p>Your Final Score:</p>
+
+                    <h3 id="finalScore">0</h3>
+
+                    <button id="restartButton" type="button">
+                        PLAY AGAIN
+                    </button>
+
+                    <!-- Required by the existing JavaScript -->
+                    <button id="resetButton" type="button" class="hidden">
+                        RESET GAME
+                    </button>
+
                 </div>
             </div>
-
-        </main>
-
-        <div class="controls">
-
-            <button id="pauseButton">PAUSE</button>
-            <button id="resetButton">RESTART</button>
 
         </div>
 
+        <!-- GAME CONTROLS -->
+        <div class="controls">
+
+            <button id="pauseButton" type="button">
+                PAUSE GAME
+            </button>
+
+        </div>
+
+        <!-- INSTRUCTIONS -->
         <section class="instructions">
-            <h3>HOW TO PLAY</h3>
-            <p><strong>W A S D</strong> or Arrow Keys – Move player</p>
-            <p><strong>Mouse Click</strong> – Shoot zombies</p>
-            <p><strong>P</strong> – Pause or resume</p>
-            <p><strong>ESC</strong> – Quit the browser game</p>
+
+            <h3>How to Play</h3>
+
+            <p><strong>Movement:</strong> Use W, A, S, D or arrow keys.</p>
+
+            <p><strong>Shooting:</strong> Use your mouse to aim and click to shoot zombies.</p>
+
+            <p><strong>Pause:</strong> Press P or Escape to pause the game.</p>
+
+            <p><strong>Restart:</strong> Press R after Game Over.</p>
+
+            <p><strong>Objective:</strong> Kill zombies, protect your health and survive as long as possible!</p>
+
         </section>
 
         <footer>
-            <p>Zombie Survival Game | Python + Flask + HTML + CSS + JavaScript</p>
+            Zombie Survival Game
         </footer>
 
     </div>
@@ -106,3 +149,4 @@
 
 </body>
 </html>
+```
